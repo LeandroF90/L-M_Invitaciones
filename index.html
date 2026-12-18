@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Nombre 1] y [Nombre 2] — Nuestra Boda</title>
+  <meta name="description" content="Te invitamos a celebrar nuestra boda el [Sábado 14 de Noviembre de 2026]. Confirmá tu asistencia y encontrá toda la información del evento.">
+
+  <!-- Evitar indexación en buscadores -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Open Graph para vista previa en WhatsApp y redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="[Nombre 1] y [Nombre 2] — ¡Nos casamos!">
+  <meta property="og:description" content="Queremos compartir este día tan especial con vos. [Sábado 14 de Noviembre de 2026 - 19:00 hs].">
+  <!-- Completar con el dominio final donde se aloje la invitación -->
+  <meta property="og:url" content="https://tudominio.com/">
+  <meta property="og:image" content="https://tudominio.com/assets/img/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Google Fonts: Cormorant Garamond (títulos/nombres) y Plus Jakarta Sans (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <main id="invitation-shell" class="invitation-shell">
+    <!-- Capa fija de fondo (podés alternar entre pareja-acuarela.webp y marco-floral.webp) -->
+    <div class="floral-frame" aria-hidden="true">
+      <img
+        src="assets/img/pareja-acuarela.webp"
+        alt=""
+        class="floral-frame__img"
+        loading="eager"
+        decoding="async"
+      >
+    </div>
+
+    <!-- Ventana central donde pasan las diapositivas -->
+    <div class="slide-stage">
+      <div class="slide-card">
+        <div
+          id="slides-track"
+          class="slides-track"
+          role="region"
+          aria-roledescription="carrusel"
+          aria-label="Secciones de la invitación"
+        >
+          <!-- =========================================================
+               DIAPOSITIVA 1: PORTADA (HERO)
+               ========================================================= -->
+          <section class="slide" aria-label="Portada">
+            <div class="slide__inner">
+              <p class="hero__eyebrow">¡Nos casamos!</p>
+              <h1 class="hero__names">
+                <span>[Nombre 1]</span>
+                <span class="hero__amp" aria-hidden="true">&amp;</span>
+                <span>[Nombre 2]</span>
+              </h1>
+              <p class="hero__date">[Sábado 14 de Noviembre de 2026 — 19:00 hs]</p>
+              <p class="hero__welcome">
+                Con mucha alegría queremos invitarte a celebrar junto a nosotros el comienzo de esta nueva etapa.
+              </p>
+              <p class="swipe-hint" aria-hidden="true">Deslizá o usá las flechas &rarr;</p>
+            </div>
+          </section>
+
+          <!-- =========================================================
+               DIAPOSITIVA 2: CUENTA REGRESIVA Y AGENDA
+               ========================================================= -->
+          <section class="slide" aria-labelledby="countdown-title">
+            <div class="slide__inner">
+              <h2 id="countdown-title" class="section__title">Falta muy poco</h2>
+              <p class="section__subtitle">Cada día estamos más cerca de compartir este momento.</p>
+
+              <div id="countdown-grid" class="countdown" role="timer" aria-live="off">
+                <div class="countdown__item">
+                  <span id="cd-days" class="countdown__number">00</span>
+                  <span class="countdown__label">Días</span>
+                </div>
+                <div class="countdown__item">
+                  <span id="cd-hours" class="countdown__number">00</span>
+                  <span class="countdown__label">Horas</span>
+                </div>
+                <div class="countdown__item">
+                  <span id="cd-minutes" class="countdown__number">00</span>
+                  <span class="countdown__label">Min</span>
+                </div>
+                <div class="countdown__item">
+                  <span id="cd-seconds" class="countdown__number">00</span>
+                  <span class="countdown__label">Seg</span>
+                </div>
+              </div>
+
+              <p id="countdown-finished" class="countdown__finished hidden" aria-live="polite">
+                ¡Llegó el gran día! Hoy celebramos nuestro amor.
+              </p>
+
+              <div class="calendar-actions">
+                <p class="calendar-actions__label">Agendá la fecha</p>
+                <div class="btn-row">
+                  <a
+                    href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+%5BNombre+1%5D+y+%5BNombre+2%5D&dates=20261114T220000Z/20261115T060000Z&details=Te+esperamos+para+celebrar+nuestra+boda.&location=%5BDirecci%C3%B3n+completa%5D"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--primary"
+                    aria-label="Agregar evento a Google Calendar"
+                  >
+                    Google Calendar
+                  </a>
+                  <a
+                    href="assets/evento.ics"
+                    download="boda-evento.ics"
+                    class="btn btn--secondary"
+                    aria-label="Descargar archivo de calendario para Apple Calendar o iOS"
+                  >
+                    Apple Calendar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================================
+               DIAPOSITIVA 3: CEREMONIA
+               ========================================================= -->
+          <section class="slide" aria-labelledby="ceremony-title">
+            <div class="slide__inner">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10Z"/>
+                  <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+              </div>
+              <p class="section__eyebrow">Cuándo y dónde</p>
+              <h2 id="ceremony-title" class="section__title">Ceremonia</h2>
+              <p class="info-card__time">[19:00 hs — Puntual]</p>
+              <p class="info-card__place">[Nombre del lugar de ceremonia]</p>
+              <p class="info-card__address">[Dirección completa, Localidad]</p>
+
+              <div class="btn-row">
+                <a
+                  href="https://maps.google.com/?q=[Nombre+del+lugar+ceremonia]"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline"
+                  aria-label="Abrir ubicación de la ceremonia en Google Maps"
+                >
+                  Google Maps
+                </a>
+                <a
+                  href="https://waze.com/ul?q=[Nombre+del+lugar+ceremonia]"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline"
+                  aria-label="Abrir ubicación de la ceremonia en Waze"
+                >
+                  Waze
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================================
+               DIAPOSITIVA 4: FIESTA / RECEPCIÓN
+               ========================================================= -->
+          <section class="slide" aria-labelledby="party-title">
+            <div class="slide__inner">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 22h8M12 11v11M6 3h12l-1.5 5a4.5 4.5 0 0 1-9 0L6 3Z"/>
+                </svg>
+              </div>
+              <p class="section__eyebrow">Cuándo y dónde</p>
+              <h2 id="party-title" class="section__title">Fiesta / Recepción</h2>
+              <p class="info-card__time">[20:30 hs hasta el amanecer]</p>
+              <p class="info-card__place">[Nombre del salón o estancia]</p>
+              <p class="info-card__address">[Dirección completa, Localidad]</p>
+
+              <div class="btn-row">
+                <a
+                  href="https://maps.google.com/?q=[Nombre+del+salon]"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline"
+                  aria-label="Abrir ubicación de la fiesta en Google Maps"
+                >
+                  Google Maps
+                </a>
+                <a
+                  href="https://waze.com/ul?q=[Nombre+del+salon]"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline"
+                  aria-label="Abrir ubicación de la fiesta en Waze"
+                >
+                  Waze
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================================
+               DIAPOSITIVA 5: INFORMACIÓN ÚTIL Y REGALOS
+               ========================================================= -->
+          <section class="slide" aria-labelledby="useful-info-title">
+            <div class="slide__inner">
+              <h2 id="useful-info-title" class="section__title">Información útil</h2>
+
+              <div class="useful-list">
+                <article class="useful-item">
+                  <h3 class="useful-item__title">Dress Code</h3>
+                  <p class="useful-item__text">
+                    [Elegante / Formal. Sugerimos evitar el color blanco y tonos muy claros.]
+                  </p>
+                </article>
+
+                <article class="useful-item">
+                  <h3 class="useful-item__title">Estacionamiento</h3>
+                  <p class="useful-item__text">
+                    [El salón cuenta con estacionamiento privado gratuito dentro del predio.]
+                  </p>
+                </article>
+
+                <article class="useful-item">
+                  <h3 class="useful-item__title">Aclaraciones importantes</h3>
+                  <p class="useful-item__text">
+                    [Celebración solo para adultos / Si venís en auto y tomás, recordá designar conductor.]
+                  </p>
+                </article>
+              </div>
+
+              <div class="gifts-box">
+                <h3 class="gifts-box__title">Regalos</h3>
+                <p class="gifts-box__text">
+                  Tu presencia es nuestro mejor regalo. Si deseás colaborar con nuestra luna de miel:
+                </p>
+                <button
+                  type="button"
+                  id="open-gift-modal"
+                  class="btn btn--primary"
+                  aria-haspopup="dialog"
+                  aria-controls="gift-modal"
+                >
+                  Ver datos bancarios
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================================
+               DIAPOSITIVA 6: CONFIRMACIÓN DE ASISTENCIA (RSVP)
+               ========================================================= -->
+          <section class="slide" aria-labelledby="rsvp-title">
+            <div class="slide__inner">
+              <h2 id="rsvp-title" class="section__title">Confirmar asistencia</h2>
+              <p class="rsvp-deadline">
+                Fecha límite: <strong>[15 de Octubre de 2026]</strong>
+              </p>
+
+              <form id="rsvp-form" class="rsvp-form" novalidate>
+                <div class="form-group">
+                  <label for="rsvp-name" class="form-label">
+                    Nombre y apellido <span class="required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="rsvp-name"
+                    name="nombre"
+                    class="form-control"
+                    placeholder="Ej: María Gómez"
+                    autocomplete="name"
+                    required
+                  >
+                </div>
+
+                <fieldset class="form-group">
+                  <legend class="form-label">
+                    ¿Asistís? <span class="required" aria-hidden="true">*</span>
+                  </legend>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="asistencia" value="Sí" required>
+                      <span>Sí, ahí estaré</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="asistencia" value="No" required>
+                      <span>No podré asistir</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div id="companions-group" class="form-group hidden">
+                  <label for="rsvp-companions" class="form-label">
+                    Nombres de acompañantes (si corresponde)
+                  </label>
+                  <input
+                    type="text"
+                    id="rsvp-companions"
+                    name="acompanantes"
+                    class="form-control"
+                    placeholder="Ej: Juan Pérez, Sofía Pérez"
+                  >
+                </div>
+
+                <div id="diet-group" class="form-group">
+                  <label for="rsvp-diet" class="form-label">Restricciones alimentarias</label>
+                  <select id="rsvp-diet" name="restriccion" class="form-control">
+                    <option value="Ninguna">Ninguna</option>
+                    <option value="Celíaco">Celíaco</option>
+                    <option value="Vegetariano">Vegetariano</option>
+                    <option value="Vegano">Vegano</option>
+                    <option value="Otra">Otra</option>
+                  </select>
+                </div>
+
+                <div id="diet-other-group" class="form-group hidden">
+                  <label for="rsvp-diet-other" class="form-label">Especificá tu restricción</label>
+                  <input
+                    type="text"
+                    id="rsvp-diet-other"
+                    name="restriccion_otra"
+                    class="form-control"
+                    placeholder="Ej: Sin lactosa, alergia a frutos secos..."
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="rsvp-comments" class="form-label">Comentarios o canción sugerida</label>
+                  <textarea
+                    id="rsvp-comments"
+                    name="comentarios"
+                    rows="2"
+                    class="form-control"
+                    placeholder="Contanos qué canción no puede faltar..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" id="rsvp-submit" class="btn btn--primary btn--full">
+                  Enviar confirmación
+                </button>
+
+                <div id="rsvp-feedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </section>
+
+          <!-- =========================================================
+               DIAPOSITIVA 7: CIERRE (FOOTER)
+               ========================================================= -->
+          <section class="slide slide--closing" aria-label="Despedida y contacto">
+            <div class="slide__inner">
+              <p class="footer__farewell">¡Te esperamos para celebrar juntos!</p>
+              <p class="footer__names">[Nombre 1] &amp; [Nombre 2]</p>
+              <div class="section-divider" aria-hidden="true"></div>
+              <p class="footer__help">
+                ¿Tenés alguna duda o problema para confirmar?
+              </p>
+              <a
+                href="https://wa.me/54911XXXXXXXX?text=Hola%2C%20tengo%20una%20consulta%20sobre%20la%20boda"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+                aria-label="Escribir por WhatsApp por dudas o confirmación"
+              >
+                Escribinos por WhatsApp
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Barra de navegación entre diapositivas -->
+        <nav class="slide-nav" aria-label="Navegación de diapositivas">
+          <button
+            type="button"
+            id="prev-slide"
+            class="slide-nav__btn"
+            aria-label="Diapositiva anterior"
+          >
+            &larr;
+          </button>
+
+          <div id="slide-dots" class="slide-nav__dots" role="tablist" aria-label="Indicador de página">
+            <button type="button" class="slide-dot is-active" data-index="0" aria-label="Ir a Portada" aria-current="true"></button>
+            <button type="button" class="slide-dot" data-index="1" aria-label="Ir a Cuenta regresiva"></button>
+            <button type="button" class="slide-dot" data-index="2" aria-label="Ir a Ceremonia"></button>
+            <button type="button" class="slide-dot" data-index="3" aria-label="Ir a Fiesta"></button>
+            <button type="button" class="slide-dot" data-index="4" aria-label="Ir a Información útil y regalos"></button>
+            <button type="button" class="slide-dot" data-index="5" aria-label="Ir a Confirmar asistencia"></button>
+            <button type="button" class="slide-dot" data-index="6" aria-label="Ir a Despedida"></button>
+          </div>
+
+          <button
+            type="button"
+            id="next-slide"
+            class="slide-nav__btn"
+            aria-label="Siguiente diapositiva"
+          >
+            &rarr;
+          </button>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL DE DATOS BANCARIOS (REGALOS)
+       ========================================================= -->
+  <dialog id="gift-modal" class="modal" aria-labelledby="gift-modal-title">
+    <div class="modal__content">
+      <div class="modal__header">
+        <h3 id="gift-modal-title" class="modal__title">Datos bancarios</h3>
+        <button
+          type="button"
+          id="close-gift-modal"
+          class="modal__close"
+          aria-label="Cerrar ventana de datos bancarios"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="bank-details">
+        <div class="bank-row">
+          <div>
+            <span class="bank-row__label">Titular</span>
+            <p class="bank-row__value">[Nombre del Titular]</p>
+          </div>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <span class="bank-row__label">Alias</span>
+            <p id="bank-alias" class="bank-row__value">[ALIAS.BODA]</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn--outline btn--sm copy-btn"
+            data-copy-target="bank-alias"
+            aria-label="Copiar Alias bancario"
+          >
+            Copiar
+          </button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <span class="bank-row__label">CBU</span>
+            <p id="bank-cbu" class="bank-row__value">[0000000000000000000000]</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn--outline btn--sm copy-btn"
+            data-copy-target="bank-cbu"
+            aria-label="Copiar CBU bancario"
+          >
+            Copiar
+          </button>
+        </div>
+      </div>
+
+      <p id="copy-status" class="sr-only" aria-live="polite"></p>
+    </div>
+  </dialog>
+</body>
+</html>
